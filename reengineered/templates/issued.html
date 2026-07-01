@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0 fw-bold"><i class="fas fa-list-check me-2 text-primary"></i>Currently Issued Books</h4>
+  <a href="/issue" class="btn btn-warning text-dark"><i class="fas fa-plus me-1"></i>Issue New</a>
+</div>
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>#</th><th>Book</th><th>Member</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for i in issued_books %}
+        <tr {% if i.id in overdue_ids %}class="table-danger"{% endif %}>
+          <td>{{ loop.index }}</td>
+          <td class="fw-semibold">{{ i.book_title }}</td>
+          <td>{{ i.member_name }}</td>
+          <td>{{ i.issue_date }}</td>
+          <td>{{ i.due_date }}</td>
+          <td>{% if i.id in overdue_ids %}<span class="badge bg-danger">Overdue</span>{% else %}<span class="badge bg-success">On Time</span>{% endif %}</td>
+          <td>
+            <form method="POST" action="/return/{{ i.id }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-success" onclick="return confirm('Mark as returned?')"><i class="fas fa-undo me-1"></i>Return</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No books currently issued.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

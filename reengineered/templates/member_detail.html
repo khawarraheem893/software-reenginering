@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0 fw-bold"><i class="fas fa-user me-2 text-success"></i>Member Profile</h4>
+  <a href="/members" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card text-center p-4">
+      <div class="mb-3"><div style="width:80px;height:80px;background:#3498db;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:2rem;color:white;font-weight:bold;">{{ member.name[0] }}</div></div>
+      <h5 class="fw-bold">{{ member.name }}</h5>
+      <p class="text-muted">{{ member.email }}</p>
+      <span class="badge {% if member.member_type == 'faculty' %}bg-primary{% else %}bg-info text-dark{% endif %} px-3 py-2">{{ member.member_type|capitalize }}</span>
+      <hr>
+      <small class="text-muted"><i class="fas fa-phone me-1"></i>{{ member.phone }}<br><i class="fas fa-calendar me-1 mt-2"></i>Joined {{ member.joined_date }}</small>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold"><i class="fas fa-history me-2 text-primary"></i>Borrowing History</h6></div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for h in history %}
+            <tr>
+              <td class="fw-semibold">{{ h.book_title }}</td>
+              <td>{{ h.issue_date }}</td>
+              <td>{{ h.due_date }}</td>
+              <td>{% if h.returned %}<span class="badge bg-success">Returned {{ h.return_date }}</span>{% else %}<span class="badge bg-warning text-dark">Active</span>{% endif %}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-3">No borrowing history.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

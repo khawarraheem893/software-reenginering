@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><h4 class="mb-0 fw-bold"><i class="fas fa-clock me-2 text-danger"></i>Overdue Books</h4></div>
+{% if overdue_books %}
+<div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i><strong>{{ overdue_books|length }}</strong> book(s) are overdue. Please contact the members.</div>
+{% endif %}
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>#</th><th>Book</th><th>Member</th><th>Email</th><th>Due Date</th><th>Days Overdue</th></tr></thead>
+      <tbody>
+        {% for o in overdue_books %}
+        <tr class="table-danger">
+          <td>{{ loop.index }}</td>
+          <td class="fw-semibold">{{ o.book_title }}</td>
+          <td>{{ o.member_name }}</td>
+          <td>{{ o.email }}</td>
+          <td>{{ o.due_date }}</td>
+          <td><span class="badge bg-danger">Overdue</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-success py-4"><i class="fas fa-check-circle me-2"></i>No overdue books!</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
